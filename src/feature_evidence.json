@@ -1,0 +1,77 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-purpose-romantic-themed-page-that-asks-will-you-be-my-valentine-and-presents-exactly-two-options-yes-and-no-styled-in-a-pink-and-white-color-scheme-and-optimized-for-ipad-chrome-responsive-layout-large-tap-targets",
+      "featureTitle": "Create a single-purpose, romantic-themed page that asks: \"Will you be my Valentine?\" and presents exactly two options: \"Yes\" and \"No\", styled in a pink-and-white color scheme and optimized for iPad Chrome (responsive layout, large tap targets).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-evasive-no-option-when-the-user-attempts-to-interact-with-the-no-control-hover-or-pointer-touch-it-must-move-away-so-it-cannot-be-clicked-effectively-preventing-selection-of-no",
+      "featureTitle": "Implement an evasive \"No\" option: when the user attempts to interact with the \"No\" control (hover or pointer/touch), it must move away so it cannot be clicked, effectively preventing selection of \"No\".",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-the-user-clicks-yes-transition-the-ui-to-a-celebratory-screen-that-displays-the-text-good-choice-exact-capitalization-spelling-and-shows-a-meme-image",
+      "featureTitle": "When the user clicks \"Yes\", transition the UI to a celebratory screen that displays the text \"Good choice\" (exact capitalization/spelling) and shows a meme image.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-meme-image-as-a-static-frontend-asset-at-frontend-public-assets-generated-good-choice-meme-dim-1200x1200-png-and-reference-it-directly-from-the-ui-do-not-serve-images-through-the-backend",
+      "featureTitle": "Add the meme image as a static frontend asset at frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png and reference it directly from the UI (do not serve images through the backend).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

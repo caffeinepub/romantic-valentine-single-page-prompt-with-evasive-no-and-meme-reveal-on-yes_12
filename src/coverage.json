@@ -1,0 +1,76 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T07:32:02.178Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a single-purpose, romantic-themed page that asks: \"Will you be my Valentine?\" and presents exactly two options: \"Yes\" and \"No\", styled in a pink-and-white color scheme and optimized for iPad Chrome (responsive layout, large tap targets).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement an evasive \"No\" option: when the user attempts to interact with the \"No\" control (hover or pointer/touch), it must move away so it cannot be clicked, effectively preventing selection of \"No\".",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useEvasiveNo.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "When the user clicks \"Yes\", transition the UI to a celebratory screen that displays the text \"Good choice\" (exact capitalization/spelling) and shows a meme image.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Add the meme image as a static frontend asset at frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png and reference it directly from the UI (do not serve images through the backend).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png",
+    "frontend/src/App.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

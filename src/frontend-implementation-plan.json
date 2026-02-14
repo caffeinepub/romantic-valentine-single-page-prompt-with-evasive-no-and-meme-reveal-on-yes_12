@@ -1,0 +1,86 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine prompt with evasive “No” and meme success reveal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single-purpose romantic Valentine prompt view with exactly “Yes” and “No” options, using a pink/white theme and iPad-friendly responsive layout.",
+      "acceptanceCriteria": [
+        "The initial view shows the prompt text “Will you be my Valentine?” and two options labeled “Yes” and “No”.",
+        "The page uses a romantic pink/white theme with consistent typography and spacing across mobile and desktop viewports.",
+        "Controls are easily tappable/clickable on iPad Chrome (no overflow causing buttons to be unreachable)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the initial screen is single-purpose and shows exactly two controls labeled “Yes” and “No” (e.g., remove extra characters/emoji from the “Yes” label), keep the pink/white layout responsive for iPad Chrome, and continue composing the shadcn-ui Button component for large tap targets (verify the component's usage instructions before implementing)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Adjust/confirm global styling to maintain the romantic pink/white theme consistency across viewports (typography, spacing, and any iPad-specific safe-area/overflow considerations) without introducing new pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Make the “No” option evasive on both desktop and touch so it moves away on attempted interaction and cannot be clicked, while staying within the visible viewport.",
+      "acceptanceCriteria": [
+        "On desktop, moving the cursor onto the “No” button causes it to reposition away before it can be clicked.",
+        "On iPad/touch devices, attempting to press the “No” button causes it to move away and the press does not trigger a “No” action.",
+        "The “No” button stays within the visible viewport (does not move off-screen under normal viewport sizes)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useEvasiveNo.ts",
+          "operation": "modify",
+          "description": "Harden the evasive-position logic to reliably keep the “No” button within safe viewport bounds (including small viewports), and ensure touch/pointer attempts trigger an immediate reposition while preventing a “No” selection."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the “No” control to use viewport-relative positioning (e.g., fixed positioning rather than container-relative) so the coordinates produced by useEvasiveNo map correctly and the control remains visible and unreachable; keep using the shadcn-ui Button component as-is (verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "On “Yes”, transition in-app (no reload) to a celebratory success screen showing “Good choice” and a meme image.",
+      "acceptanceCriteria": [
+        "Clicking the “Yes” button switches the view to a success state without page reload.",
+        "The success state shows the heading text exactly: “Good choice”.",
+        "A meme image is visible in the success state with appropriate alt text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Confirm the “Yes” click triggers an in-app state transition to the success view (no navigation/new page), displays heading text exactly “Good choice”, and renders the meme image with appropriate alt text while continuing to compose the shadcn-ui Button component for the “Yes” control (verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Include the meme image as a static frontend asset and reference it directly from the UI without any backend involvement.",
+      "acceptanceCriteria": [
+        "The file frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png exists and is included in the build output.",
+        "The UI references the image via a direct static path (e.g., /assets/generated/...).",
+        "No backend endpoints or canister calls are used to fetch or render the image."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated static meme asset at frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png so it is bundled/served as a public file."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Reference the static image via a direct public path using frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png (no backend calls) and ensure it renders in the success state."
+        }
+      ]
+    }
+  ]
+}

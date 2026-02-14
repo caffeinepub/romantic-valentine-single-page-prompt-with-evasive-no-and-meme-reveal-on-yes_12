@@ -1,0 +1,96 @@
+{
+  "kind": "build_request",
+  "title": "Romantic Valentine single-page prompt with evasive “No” and meme reveal on “Yes”",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-purpose, romantic-themed page that asks: \"Will you be my Valentine?\" and presents exactly two options: \"Yes\" and \"No\", styled in a pink-and-white color scheme and optimized for iPad Chrome (responsive layout, large tap targets).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an interactive web page as a surprise for my girlfriend... have only one purpose: to ask her to be my Valentine ... There should be two options: Yes or No.",
+          "The page should be themed romantically with a pink and white color scheme... easily run it on my iPad using Chrome."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The initial view shows the prompt text “Will you be my Valentine?” and two options labeled “Yes” and “No”.",
+        "The page uses a romantic pink/white theme with consistent typography and spacing across mobile and desktop viewports.",
+        "Controls are easily tappable/clickable on iPad Chrome (no overflow causing buttons to be unreachable)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an evasive \"No\" option: when the user attempts to interact with the \"No\" control (hover or pointer/touch), it must move away so it cannot be clicked, effectively preventing selection of \"No\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "When she hovers her cursor over No, it should move away so she cannot click it, forcing her to click only on Yes."
+        ]
+      },
+      "acceptanceCriteria": [
+        "On desktop, moving the cursor onto the “No” button causes it to reposition away before it can be clicked.",
+        "On iPad/touch devices, attempting to press the “No” button causes it to move away and the press does not trigger a “No” action.",
+        "The “No” button stays within the visible viewport (does not move off-screen under normal viewport sizes)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "When the user clicks \"Yes\", transition the UI to a celebratory screen that displays the text \"Good choice\" (exact capitalization/spelling) and shows a meme image.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "When she clicks Yes, show her a meme image telling her \"Good choice"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking the “Yes” button switches the view to a success state without page reload.",
+        "The success state shows the heading text exactly: “Good choice”.",
+        "A meme image is visible in the success state with appropriate alt text."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add the meme image as a static frontend asset at frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png and reference it directly from the UI (do not serve images through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "show her a meme image telling her \"Good choice"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The file frontend/public/assets/generated/good-choice-meme.dim_1200x1200.png exists and is included in the build output.",
+        "The UI references the image via a direct static path (e.g., /assets/generated/...).",
+        "No backend endpoints or canister calls are used to fetch or render the image."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/components/ui (compose them as-is).",
+    "Do not modify immutable hook/bootstrapping paths (frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Keep the backend as a single Motoko actor; do not add external services or databases."
+  ],
+  "nonGoals": [
+    "Internet Identity authentication or any user accounts.",
+    "Storing responses or analytics in the backend.",
+    "Additional pages or multi-step flows beyond the initial question and the post-Yes success screen."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Meme-style celebratory image with romantic/pink accents and a clear readable caption area (good-choice-meme.dim_1200x1200.png)"
+    ],
+    "edits": []
+  }
+}

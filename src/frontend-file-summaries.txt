@@ -1,0 +1,7 @@
+{
+  "frontend/src/App.tsx": "Main Valentine's Day proposal page with two states - question view with evasive \"No\" button and success view showing meme image when \"Yes\" is clicked, using romantic pink/white theme with heart animations and responsive layout optimized for iPad.",
+  "frontend/src/hooks/useEvasiveNo.ts": "Custom React hook that manages the evasive \"No\" button behavior, calculating safe random positions within viewport boundaries and handling both hover (desktop) and touch (iPad) pointer events to move the button away before it can be clicked.",
+  "frontend/src/hooks/useQueries.ts": "Minimal placeholder file for React Query hooks (intentionally empty as this app requires no backend queries).",
+  "frontend/src/index.css": "Global styles with romantic pink/white OKLCH color system, custom CSS variables for the Valentine theme, and fade-in animation utilities for smooth page transitions.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with romantic color palette tokens (romantic-primary, romantic-dark, romantic-light, etc.) and increased border radius for softer, more romantic UI elements."
+}
